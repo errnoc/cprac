@@ -1,0 +1,1390 @@
+[
+ {
+  "id": 1,
+  "ch": 2,
+  "sub": "2.2 Hello, World!",
+  "title": "Greet by name",
+  "task": "Read one word from input and print: Hello, <word>!",
+  "hint": "Use scanf with a width limit (%99s) so a long input cannot overflow your buffer.",
+  "example": {
+   "stdin": "Ada\n",
+   "expected": "Hello, Ada!\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 2,
+  "ch": 2,
+  "sub": "2.3-2.4 Compilation and Prototypes",
+  "title": "Square with a prototype",
+  "task": "Declare int square(int n); above main, call it from main, and define it below main. Read n and print n squared.",
+  "hint": "A prototype tells the compiler the signature before the definition is seen.",
+  "example": {
+   "stdin": "5\n",
+   "expected": "25\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 3,
+  "ch": 3,
+  "sub": "3.1 Variables and 3.2 Arithmetic",
+  "title": "Sum, product and quotient",
+  "task": "Read two integers a and b. Print their sum, their product, and a divided by b as a double with two decimals, one result per line.",
+  "hint": "Cast one operand to double before dividing, or integer division will truncate.",
+  "example": {
+   "stdin": "7 2\n",
+   "expected": "9\n14\n3.50\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 4,
+  "ch": 3,
+  "sub": "3.2.2 Ternary Operator",
+  "title": "Largest of three with ternary",
+  "task": "Read three integers and print the largest. Use only the ternary operator to find it (no if statements).",
+  "hint": "Compare two values, then compare the winner with the third.",
+  "example": {
+   "stdin": "3 9 4\n",
+   "expected": "9\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 5,
+  "ch": 3,
+  "sub": "3.3.5 The switch Statement",
+  "title": "Tiny calculator",
+  "task": "Read an operator character and two integers (for example: + 2 3). Use switch to compute the result for + - * /. If the divisor is 0 for /, print error. For any other operator print unknown.",
+  "hint": "Remember break, otherwise control falls through to the next case.",
+  "example": {
+   "stdin": "+ 2 3\n",
+   "expected": "5\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 6,
+  "ch": 4,
+  "sub": "4.1 Passing by Value",
+  "title": "Swap that changes nothing outside",
+  "task": "Read two ints a and b. Pass them to void try_swap(int a, int b), which swaps its own copies and prints 'inside: X Y' with the swapped values. Back in main, print 'outside: a b' using the original values.",
+  "hint": "Arguments are copied. What changes inside the function stays inside the function.",
+  "example": {
+   "stdin": "3 7\n",
+   "expected": "inside: 7 3\noutside: 3 7\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 7,
+  "ch": 4,
+  "sub": "4.2-4.3 Function Prototypes and void Parameters",
+  "title": "Average with a banner",
+  "task": "Read n (1 to 100) and then n integers. Use double average(const int a[], int n) defined after main, with its prototype above main. Also use void print_banner(void) to print 'Averages:' first. Then print the average with two decimals.",
+  "hint": "Declare both functions above main. Use void for a function that takes no arguments.",
+  "example": {
+   "stdin": "3\n1 2 4\n",
+   "expected": "Averages:\n2.33\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 8,
+  "ch": 5,
+  "sub": "5.4 Passing Pointers as Arguments",
+  "title": "Add ten through a pointer",
+  "task": "Read an int x. Write void add_ten(int *p) that adds 10 to the value p points to. Call it with &x and print x.",
+  "hint": "Use *p to reach the value. Parentheses are not needed here, but *p += 10 is the operation you want.",
+  "example": {
+   "stdin": "5\n",
+   "expected": "15\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 9,
+  "ch": 5,
+  "sub": "5.5 The NULL Pointer",
+  "title": "Larger value or NULL",
+  "task": "Read two ints x and y. Write int *larger(int *a, int *b) that returns a pointer to the larger value, or NULL if either pointer is NULL. In main, if x is negative, pass NULL in place of &x. Print the larger value, or none when the result is NULL.",
+  "hint": "Check for NULL before you dereference. A ternary can choose the pointer.",
+  "example": {
+   "stdin": "3 9\n",
+   "expected": "9\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 10,
+  "ch": 6,
+  "sub": "6.1-6.3 Arrays, Length and Initializers",
+  "title": "Sum and capacity",
+  "task": "Read n (1 to 100), then n integers into an array a[100]. Print the sum, then n, then the array's capacity computed with sizeof (not a typed number).",
+  "hint": "sizeof(a) / sizeof(a[0]) gives the element count of an array declared in the same scope.",
+  "example": {
+   "stdin": "4\n1 2 3 4\n",
+   "expected": "10\n4\n100\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 11,
+  "ch": 6,
+  "sub": "6.5 and 6.6.4 Multidimensional Arrays",
+  "title": "Transpose a matrix",
+  "task": "Read rows r and columns c, then an r x c matrix. Write void transpose(int r, int c, int m[r][c], int t[c][r]) and print the transpose: c lines with r values each, separated by single spaces.",
+  "hint": "The element at row i, column j moves to row j, column i of the result.",
+  "example": {
+   "stdin": "2 3\n1 2 3\n4 5 6\n",
+   "expected": "1 4\n2 5\n3 6\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 12,
+  "ch": 7,
+  "sub": "7.5-7.6 String Length and Termination",
+  "title": "Length without strlen",
+  "task": "Read one word (no spaces, up to 99 characters). Print its length by walking the array until the terminating zero. Do not call strlen.",
+  "hint": "A string ends at the byte '\\0'. Count the bytes before it.",
+  "example": {
+   "stdin": "hello\n",
+   "expected": "5\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 13,
+  "ch": 7,
+  "sub": "7.3 and 7.7 String Arrays and Copying",
+  "title": "Reverse a copy",
+  "task": "Read one word. Copy it into a second buffer and reverse the copy in place. Print the original on the first line and the reversed copy on the second line.",
+  "hint": "Swap characters from both ends moving toward the middle. Copying with strcpy keeps the original intact.",
+  "example": {
+   "stdin": "hello\n",
+   "expected": "hello\nolleh\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 14,
+  "ch": 8,
+  "sub": "8.1-8.2 Declaring and Initializing Structs",
+  "title": "Squared distance between points",
+  "task": "Read x1 y1 x2 y2. Store the first point with a designated initializer (.x = ..., .y = ...) and the second with a positional initializer. Print the squared distance between them.",
+  "hint": "The squared distance is dx*dx + dy*dy. Avoid the square root so the result stays an integer.",
+  "example": {
+   "stdin": "0 0 3 4\n",
+   "expected": "25\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 15,
+  "ch": 8,
+  "sub": "8.3-8.4 Passing Structs and the Arrow Operator",
+  "title": "Move a point",
+  "task": "Define struct Point. Write void move(struct Point *p, int dx, int dy) that changes the point using ->. Read x y dx dy, call move on a point with (x, y), and print the new x and y separated by a space.",
+  "hint": "Use p->x, not (*p).x, once you have the pointer.",
+  "example": {
+   "stdin": "1 2 3 4\n",
+   "expected": "4 6\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 16,
+  "ch": 9,
+  "sub": "9.2-9.5 Text File Reading and Writing",
+  "title": "Write then read back",
+  "task": "Read integers until end of input and write them to numbers.txt, one per line. Close the file, reopen it, read all the numbers back, and print their sum.",
+  "hint": "Check the return value of fscanf to stop, not feof. Always fclose before reopening.",
+  "example": {
+   "stdin": "1 2 3\n",
+   "expected": "6\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 17,
+  "ch": 9,
+  "sub": "9.6 Binary File I/O",
+  "title": "Round-trip a struct",
+  "task": "Define struct Pair { int a; int b; }. Read two ints, write the struct to pair.bin with fwrite in binary mode, read it back with fread, and print the two values.",
+  "hint": "Open with \"wb\" and \"rb\". Check that fread returns 1.",
+  "example": {
+   "stdin": "7 8\n",
+   "expected": "7 8\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 18,
+  "ch": 10,
+  "sub": "10.2 typedef and struct",
+  "title": "Rectangle with a typedef",
+  "task": "Use typedef struct { int w; int h; } Rect; Read a width and height, and print the area and the perimeter on separate lines.",
+  "hint": "Perimeter is 2 * (w + h).",
+  "example": {
+   "stdin": "3 4\n",
+   "expected": "12\n14\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 19,
+  "ch": 10,
+  "sub": "10.3 Arrays and typedef",
+  "title": "Dot product with a typedef",
+  "task": "Write typedef int Triple[3]. Read six ints into two Triples a and b. Implement long dot(Triple x, Triple y) and print the dot product.",
+  "hint": "When Triple is a parameter, it becomes a pointer, so index it like an array.",
+  "example": {
+   "stdin": "1 2 3 4 5 6\n",
+   "expected": "32\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 20,
+  "ch": 11,
+  "sub": "11.1 Pointer Arithmetic",
+  "title": "Reverse with pointers",
+  "task": "Read n and n integers into an array. Print the elements in reverse order separated by spaces, using only pointer arithmetic and dereferencing (no a[i] indexing).",
+  "hint": "Start one past the last element and step backward until you reach the first.",
+  "example": {
+   "stdin": "4\n1 2 3 4\n",
+   "expected": "4 3 2 1\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 21,
+  "ch": 11,
+  "sub": "11.1.3 Subtracting Pointers",
+  "title": "Index of the first x",
+  "task": "Read one word (no spaces). Walk a pointer through the string to find the first 'x'. Print its index computed as a pointer difference, or -1 if there is no 'x'.",
+  "hint": "The difference between two pointers into the same array is an element count, with type ptrdiff_t (%td).",
+  "example": {
+   "stdin": "abxcd\n",
+   "expected": "2\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 22,
+  "ch": 12,
+  "sub": "12.1-12.2 malloc, free and Error Checking",
+  "title": "Heap array of squares",
+  "task": "Read n (at least 1). Allocate an array of n ints with malloc, check that it succeeded (print out of memory and exit if not), fill element i with i*i, print the elements separated by spaces, then free the memory.",
+  "hint": "Allocate n * sizeof *a bytes. Always check the pointer before using it.",
+  "example": {
+   "stdin": "4\n",
+   "expected": "0 1 4 9\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 23,
+  "ch": 12,
+  "sub": "12.5 Changing Allocated Size with realloc()",
+  "title": "Growing buffer of numbers",
+  "task": "Read integers until end of input, storing them in a heap array that starts with capacity 2 and doubles with realloc when full. Print the count and the sum on one line, separated by a space.",
+  "hint": "Assign realloc's result to a temporary pointer first. If it fails, the old block is still valid and must be freed.",
+  "example": {
+   "stdin": "5 6 7\n",
+   "expected": "3 18\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 24,
+  "ch": 13,
+  "sub": "13.1 Block Scope and Hiding",
+  "title": "Shadowing in a block",
+  "task": "Read n. Declare total = n in main. Inside a nested block, declare a new total equal to n * 2 and print 'inner X'. After the block, print 'outer Y' using the outer total.",
+  "hint": "The inner declaration hides the outer one only inside its block.",
+  "example": {
+   "stdin": "5\n",
+   "expected": "inner 10\nouter 5\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 25,
+  "ch": 13,
+  "sub": "13.2 File Scope and static",
+  "title": "Private counter",
+  "task": "Write int next_id(void) that uses a file-scope static variable starting at 99 and returns the value after incrementing it (first call returns 100). Read k and print k ids, one per line.",
+  "hint": "A static at file scope cannot be seen from other source files. Its initializer runs once.",
+  "example": {
+   "stdin": "3\n",
+   "expected": "100\n101\n102\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 26,
+  "ch": 14,
+  "sub": "14.1 Signed and Unsigned Integers",
+  "title": "Unsigned wraparound",
+  "task": "Read an unsigned int x and print x - 1 as an unsigned value. Predict the output for 0 before you run it.",
+  "hint": "Unsigned arithmetic wraps around modulo 2^N, so 0 - 1 is the largest unsigned int.",
+  "example": {
+   "stdin": "0\n",
+   "expected": "4294967295\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 27,
+  "ch": 14,
+  "sub": "14.4 Comparing Floating Point Values",
+  "title": "Tolerant equality",
+  "task": "Read three doubles a, b and c. Print equal if a + b is within 1e-9 of c, otherwise print different. (Link with the math library.)",
+  "hint": "fabs(x) gives the absolute value. Exact == between computed floating point values is fragile.",
+  "example": {
+   "stdin": "0.1 0.2 0.3\n",
+   "expected": "equal\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 28,
+  "ch": 15,
+  "sub": "15.1 String Conversions",
+  "title": "Safe string to number",
+  "task": "Read one token. Convert it with strtol. If the whole token is a valid number, print twice its value. Otherwise print invalid.",
+  "hint": "strtol stores where parsing stopped in its second argument. Check that the rest is the terminating zero.",
+  "example": {
+   "stdin": "21\n",
+   "expected": "42\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 29,
+  "ch": 15,
+  "sub": "15.3 Integer and Float Conversions",
+  "title": "Narrowing and truncation",
+  "task": "Read an int n. Print (unsigned char)n on one line, then (int)(n / 2.0) on the next line.",
+  "hint": "Converting to unsigned char keeps the value modulo 256. Converting a double to int truncates toward zero.",
+  "example": {
+   "stdin": "300\n",
+   "expected": "44\n150\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 30,
+  "ch": 16,
+  "sub": "16.1 const Qualifier",
+  "title": "Read-only sum",
+  "task": "Write int sum_const(const int *a, int n) that returns the sum without modifying the array. Read n (0 to 100) and n integers, then print the sum.",
+  "hint": "const on the pointee means the function promises not to change the elements. The compiler enforces that promise.",
+  "example": {
+   "stdin": "3\n1 2 3\n",
+   "expected": "6\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 31,
+  "ch": 16,
+  "sub": "16.1.2 restrict and 16.2.2 static Locals",
+  "title": "Add arrays and count calls",
+  "task": "Write int add_arrays(int *restrict out, const int *restrict a, const int *restrict b, int n) that sets out[i] = a[i] + b[i]. Keep a static call counter inside it and return the count so far. Read n and two arrays. Print each sum on its own line, then 'calls N'.",
+  "hint": "restrict promises that the pointers do not alias. A static local keeps its value between calls.",
+  "example": {
+   "stdin": "3\n1 2 3\n10 20 30\n",
+   "expected": "11\n22\n33\ncalls 1\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 32,
+  "ch": 17,
+  "sub": "17.1-17.2 Headers and Include Guards",
+  "title": "Stack in its own module",
+  "task": "Write stack.h with include guards that declares void push(int v), int pop(void) and int is_empty(void). Write stack.c that implements them with a static array of 100 ints. main.c is given: it includes stack.h twice on purpose. Your job is the two files stack.h and stack.c so main.c compiles and runs. (Given main.c: reads ints; positive pushes, 0 pops and prints the value or 'empty'.)",
+  "hint": "Without guards, a second #include would redefine your declarations. Wrap the header in #ifndef/#define/#endif.",
+  "example": {
+   "stdin": "1 2 0 0 0 5 0\n",
+   "expected": "2\n1\nempty\n5\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n#include \"stack.h\"\n#include \"stack.h\"\nint main(void) {\n    int v;\n    while (scanf(\"%d\", &v) == 1) {\n        if (v > 0) push(v);\n        else if (v == 0) {\n            if (is_empty()) printf(\"empty\\n\");\n            else printf(\"%d\\n\", pop());\n        }\n    }\n    return 0;\n}",
+   "stack.h": "/* write this file (see the task) */\n",
+   "stack.c": "/* write this file (see the task) */\n"
+  }
+ },
+ {
+  "id": 33,
+  "ch": 17,
+  "sub": "17.3 static and extern Across Files",
+  "title": "Shared global, private helper",
+  "task": "Write counter.c with a global int shared (visible to other files) and a file-private static int calls. Implement int bump(void) that adds 2 to shared, increments calls, and returns calls. main.c is given and uses extern int shared. Read n, call bump n times, and print shared=<value>.",
+  "hint": "Only shared should be reachable from main.c through extern. calls must stay hidden.",
+  "example": {
+   "stdin": "3\n",
+   "expected": "shared=6\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\nextern int shared;\nint bump(void);\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++) bump();\n    printf(\"shared=%d\\n\", shared);\n    return 0;\n}",
+   "counter.c": "/* write this file (see the task) */\n"
+  }
+ },
+ {
+  "id": 34,
+  "ch": 18,
+  "sub": "18.1 Command Line Arguments",
+  "title": "Count and longest argument",
+  "task": "Print the number of command-line arguments (not counting the program name), then the longest argument. If there are no arguments print usage and return 1. On a tie for longest, keep the first.",
+  "hint": "argv[0] is the program name. The real arguments start at argv[1].",
+  "example": {
+   "stdin": "",
+   "expected": "3\nbbb\n",
+   "args": [
+    "a",
+    "bbb",
+    "cc"
+   ],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 35,
+  "ch": 18,
+  "sub": "18.3 Environment Variables",
+  "title": "Greeting from the environment",
+  "task": "Read a name. If the environment variable GREETING_PREFIX is set, print '<prefix> <name>'. Otherwise print 'Hello <name>'. Do not modify the string getenv returns.",
+  "hint": "getenv returns NULL when a variable is unset. Check the pointer before using it.",
+  "example": {
+   "stdin": "Ana\n",
+   "expected": "Hi Ana\n",
+   "args": [],
+   "env": {
+    "GREETING_PREFIX": "Hi"
+   }
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 36,
+  "ch": 19,
+  "sub": "19.2 Simple Macros and 19.6 Parenthesizing",
+  "title": "Safe macros",
+  "task": "Define MAX_OF(a, b) and SQUARE(x) as macros that parenthesize every argument and the whole expression. Read a and b. Print MAX_OF(a, b) on one line and SQUARE(a + b) on the next.",
+  "hint": "Without parentheses, SQUARE(a + b) expands to a + b * a + b.",
+  "example": {
+   "stdin": "2 3\n",
+   "expected": "3\n25\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 37,
+  "ch": 19,
+  "sub": "19.5.4-19.5.5 Stringification and Concatenation",
+  "title": "Print names of variables",
+  "task": "Define PRINT_VAR(v) using stringification to print 'name = value' for an int. Define MAKE_NAME(p, n) using token pasting so that MAKE_NAME(val, 1) names a variable val1. Read a and b, print PRINT_VAR(a) and PRINT_VAR(b), then declare int MAKE_NAME(val, 1) = a + b and print 'sum = ' followed by its value.",
+  "hint": "# turns an argument into a string literal. ## glues two tokens into one identifier.",
+  "example": {
+   "stdin": "3 -4\n",
+   "expected": "a = 3\nb = -4\nsum = -1\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 38,
+  "ch": 20,
+  "sub": "20.4 Flexible Array Members",
+  "title": "Vector with a flexible member",
+  "task": "Define struct Vec { int len; int data[]; }. Read n and n integers. Allocate one struct with room for n elements (sizeof the header plus n ints), store the values, and print the sum and len on two lines.",
+  "hint": "The allocation size is sizeof *v + n * sizeof v->data[0]. Free the block once with free.",
+  "example": {
+   "stdin": "3\n1 2 3\n",
+   "expected": "6\n3\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 39,
+  "ch": 20,
+  "sub": "20.5-20.6 Padding Bytes and offsetof",
+  "title": "Layout of a mixed struct",
+  "task": "Define struct Mixed { char c; int i; double d; }. Print sizeof(struct Mixed), then offsetof for i, then offsetof for d, one per line. Reading no input.",
+  "hint": "The compiler pads so each member starts at a suitable alignment. Results are typical for 64-bit x86 and may differ elsewhere.",
+  "example": {
+   "stdin": "",
+   "expected": "16\n4\n8\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 40,
+  "ch": 21,
+  "sub": "21.1 Escape Sequences",
+  "title": "Quote, tab and a literal \\n",
+  "task": "Read one word w. Print three lines: the word in double quotes, then a tab followed by the word, then the two characters backslash and n.",
+  "hint": "Inside a string literal, \\\" is a quote, \\t is a tab and \\\\ is one backslash.",
+  "example": {
+   "stdin": "hi\n",
+   "expected": "\"hi\"\n\thi\n\\n\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 41,
+  "ch": 21,
+  "sub": "21.1.3 Numeric Escapes",
+  "title": "Letters from escapes",
+  "task": "Print A A a on one line, separated by single spaces, using only escape sequences inside the string literal (write \\x41, \\101 and \\x61 instead of the letters). Read no input.",
+  "hint": "\\x introduces a hexadecimal escape and a leading \\ followed by octal digits introduces an octal escape.",
+  "example": {
+   "stdin": "",
+   "expected": "A A a\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 42,
+  "ch": 22,
+  "sub": "22.1 enum and switch",
+  "title": "Day name from a number",
+  "task": "Define enum Day { MON, TUE, WED, THU, FRI, SAT, SUN }. Read an integer d. If it is 0 to 6, print the day's full name using a switch on the enum. Otherwise print invalid.",
+  "hint": "Check the range before converting the int to enum Day. Enumerators are int constants starting at 0.",
+  "example": {
+   "stdin": "0\n",
+   "expected": "Monday\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 43,
+  "ch": 22,
+  "sub": "22.1.1 Enumerator Numbering",
+  "title": "Explicit and implicit values",
+  "task": "Define enum Size { SMALL = 1, MEDIUM, LARGE = 10, HUGE }. Print the value of each of the four enumerators on its own line, then print their total. Read no input.",
+  "hint": "An enumerator without a value takes the previous value plus one.",
+  "example": {
+   "stdin": "",
+   "expected": "1\n2\n10\n11\n24\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 44,
+  "ch": 23,
+  "sub": "23.1 Pointers to Pointers",
+  "title": "Retarget through a pointer to a pointer",
+  "task": "Write void set_target(int **pp, int *target) that makes the caller's pointer point to target. Read a and b. Start with p = &a, call set_target(&p, &b), and print *p.",
+  "hint": "To change where p points, you need p's own address, so the parameter is int **.",
+  "example": {
+   "stdin": "3 9\n",
+   "expected": "9\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 45,
+  "ch": 23,
+  "sub": "23.7 Pointers to Functions",
+  "title": "Dispatch table of functions",
+  "task": "Write add, sub and mul, each taking (int, int) and returning int. Put pointers to them in an array of function pointers. Read an operator letter (a, s or m) and two ints, call the matching function through the table, and print the result. Any other letter prints unknown.",
+  "hint": "int (*ops[])(int, int) = {add, sub, mul}; The letter selects an index.",
+  "example": {
+   "stdin": "a 2 3\n",
+   "expected": "5\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 46,
+  "ch": 24,
+  "sub": "24.1 Bitwise AND, OR, XOR, NOT",
+  "title": "Count set bits",
+  "task": "Read a non-negative integer n. Print the number of 1 bits in n. On the next line print 'power of two' if exactly one bit is set, otherwise print not.",
+  "hint": "n & (n - 1) clears the lowest set bit. Count how many times you can do that before n becomes 0.",
+  "example": {
+   "stdin": "13\n",
+   "expected": "3\nnot\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 47,
+  "ch": 24,
+  "sub": "24.2 Bitwise Shift",
+  "title": "Shift and extract a bit",
+  "task": "Read an unsigned x and a shift count k (0 to 31). Print x << k, then x >> k, then the value of bit k of x (0 or 1), one per line.",
+  "hint": "Use unsigned types for shifting. Bit k is (x >> k) & 1.",
+  "example": {
+   "stdin": "3 2\n",
+   "expected": "12\n0\n0\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 48,
+  "ch": 25,
+  "sub": "25.1-25.2 Ellipses and va_arg",
+  "title": "Variadic sum",
+  "task": "Write int sum(int count, ...) that adds the first count int arguments using va_list. Read three ints x, y, z. Print sum(2, x, y), then sum(3, x, y, z).",
+  "hint": "va_start needs the last named parameter. va_arg needs the type you expect.",
+  "example": {
+   "stdin": "1 2 3\n",
+   "expected": "3\n6\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 49,
+  "ch": 25,
+  "sub": "25.3 va_list and vprintf",
+  "title": "A printf-style logger",
+  "task": "Write void logf_(const char *fmt, ...) that prints '[log] ', then the formatted message using vprintf, then a newline. Read two ints n and m and call logf_(\"n=%d m=%d\", n, m).",
+  "hint": "A function that receives a va_list cannot pass its arguments to printf directly. vprintf takes the va_list.",
+  "example": {
+   "stdin": "3 4\n",
+   "expected": "[log] n=3 m=4\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 50,
+  "ch": 26,
+  "sub": "26.1-26.3 Locale Basics",
+  "title": "Read in the C locale",
+  "task": "Call setlocale(LC_ALL, \"C\"). Read a double and print it with two decimals. Then print the decimal point character reported by localeconv().",
+  "hint": "The C locale always reports '.' as the decimal point. Check setlocale's return value.",
+  "example": {
+   "stdin": "3.14159\n",
+   "expected": "3.14\n.\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 51,
+  "ch": 27,
+  "sub": "27.6 UTF-8: Bytes vs Code Points",
+  "title": "Count bytes and characters",
+  "task": "Read one word that may contain UTF-8 characters. Print the number of bytes (strlen) on one line and the number of Unicode code points on the next. A code point starts at any byte that is not a continuation byte (a byte whose top two bits are 10).",
+  "hint": "Continuation bytes match the pattern 10xxxxxx. Test (b & 0xC0) == 0x80.",
+  "example": {
+   "stdin": "héllo\n",
+   "expected": "6\n5\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 52,
+  "ch": 27,
+  "sub": "27.5 Decoding UTF-8 by Hand",
+  "title": "Code point of one character",
+  "task": "Read one UTF-8 character of 1 to 4 bytes. Decode it manually and print its code point as U+ followed by at least four uppercase hex digits. Do not use locale functions.",
+  "hint": "The leading byte tells you how many bytes follow. Each continuation byte contributes its low six bits.",
+  "example": {
+   "stdin": "A\n",
+   "expected": "U+0041\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 53,
+  "ch": 28,
+  "sub": "28.1 Normal Exits and atexit()",
+  "title": "Handler order",
+  "task": "Register two atexit handlers: first prints first, and second prints second. In main, print main and return 0. Read no input.",
+  "hint": "Handlers run after main returns, in the reverse order they were registered.",
+  "example": {
+   "stdin": "",
+   "expected": "main\nsecond\nfirst\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 54,
+  "ch": 28,
+  "sub": "28.1.2 exit()",
+  "title": "Exit early with a handler",
+  "task": "Register an atexit handler that prints cleanup. Read n. If n is negative, print negative and call exit(EXIT_FAILURE). Otherwise print ok and return 0.",
+  "hint": "exit runs atexit handlers even though it is called from the middle of main.",
+  "example": {
+   "stdin": "-1\n",
+   "expected": "negative\ncleanup\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 55,
+  "ch": 29,
+  "sub": "29.2-29.4 Signal Handlers",
+  "title": "Handle a signal safely",
+  "task": "Install a SIGINT handler with signal() that sets a volatile sig_atomic_t flag. In main, call raise(SIGINT). Then print caught SIGINT if the flag is set, otherwise print missed. The handler must not call printf.",
+  "hint": "Keep handlers minimal. Set a flag and let the main program do the output.",
+  "example": {
+   "stdin": "",
+   "expected": "caught SIGINT\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 56,
+  "ch": 29,
+  "sub": "29.4 What Can We Actually Do?",
+  "title": "Stop a loop on a signal",
+  "task": "Install a SIGTERM handler that sets a volatile sig_atomic_t stop flag. Run a loop for i from 0 to 9. In iteration 3, call raise(SIGTERM). Stop the loop when the flag is set. Print how many iterations completed (not counting the one that was stopped).",
+  "hint": "The handler runs before raise returns, so check the flag right after raising.",
+  "example": {
+   "stdin": "",
+   "expected": "3\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 57,
+  "ch": 30,
+  "sub": "30.1-30.2 Variable-Length Arrays",
+  "title": "VLA of squares",
+  "task": "Read n (1 to 1000). Create a VLA of n ints, fill element i with i*i, and print the sum of the elements on one line and sizeof the VLA in bytes on the next.",
+  "hint": "The VLA's size is known only at run time, and sizeof on it is evaluated at run time.",
+  "example": {
+   "stdin": "4\n",
+   "expected": "14\n16\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 58,
+  "ch": 30,
+  "sub": "30.3 Multidimensional VLAs",
+  "title": "Matrix of indices",
+  "task": "Read rows r and columns c. Create a VLA int m[r][c] and set m[i][j] = i * c + j. Print each row on its own line, with values separated by single spaces.",
+  "hint": "A row-major layout makes the value i * c + j count upward across each row.",
+  "example": {
+   "stdin": "2 3\n",
+   "expected": "0 1 2\n3 4 5\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 59,
+  "ch": 31,
+  "sub": "31.2-31.4 goto to Leave Nested Loops",
+  "title": "Find a pair with goto",
+  "task": "Read n, a target t, then n ints. Find the first pair of indices i < j with a[i] + a[j] == t and print 'i j' (0-based). If no pair exists print none. Use goto to leave both loops immediately when you find a pair.",
+  "hint": "Put a label after the loops. The label is the target of the goto.",
+  "example": {
+   "stdin": "4 9\n2 7 11 15\n",
+   "expected": "0 1\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 60,
+  "ch": 31,
+  "sub": "31.5 Multi-level Cleanup",
+  "title": "Allocate with goto cleanup",
+  "task": "Read n. If n is 0 or negative, print bad size and jump to a cleanup label. Otherwise allocate two int arrays a and b of size n (if either allocation fails, print out of memory and jump to cleanup). Set a[i] = i and b[i] = 2*i, add all of them into a sum, print the sum, and free both arrays at the cleanup label.",
+  "hint": "free(NULL) is safe, so initialize both pointers to NULL and clean up on every path.",
+  "example": {
+   "stdin": "3\n",
+   "expected": "9\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 61,
+  "ch": 32,
+  "sub": "32.1 Compound Literals",
+  "title": "Distance using compound literals",
+  "task": "Define struct Point { int x, y; } and long dist2(struct Point p, struct Point q) returning the squared distance. Read x and y, then print dist2 of the point (x, y) and the point (0, 0), using compound literals to pass both points.",
+  "hint": "(struct Point){x, y} creates an unnamed object you can pass directly.",
+  "example": {
+   "stdin": "3 4\n",
+   "expected": "25\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 62,
+  "ch": 32,
+  "sub": "32.2 Generic Selections",
+  "title": "Name the type with _Generic",
+  "task": "Define TYPE_NAME(x) with _Generic so it expands to the string \"int\" for int, \"double\" for double, \"char\" for char, and \"other\" for any other type. Print TYPE_NAME for an int 1, a double 2.0, a char variable c = 'a', and a long 3L, one per line. Read no input.",
+  "hint": "Note that 'a' is an int in C, which is why this example uses a char variable.",
+  "example": {
+   "stdin": "",
+   "expected": "int\ndouble\nchar\nother\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 63,
+  "ch": 33,
+  "sub": "33.2 static in Array Parameters",
+  "title": "Sum of the first three",
+  "task": "Write int sum_first3(int a[static 3]) returning a[0] + a[1] + a[2]. Read five ints into an array and print sum_first3 of it.",
+  "hint": "static 3 promises the caller passes at least three elements.",
+  "example": {
+   "stdin": "1 2 3 4 5\n",
+   "expected": "6\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 64,
+  "ch": 33,
+  "sub": "33.3 Equivalent Initializers",
+  "title": "Designated array initializers",
+  "task": "Create int a[5] = { [1] = 10, [3] = 30 }; and print its five elements separated by single spaces. Read no input.",
+  "hint": "Designated initializers set specific indices, and every other element is zero.",
+  "example": {
+   "stdin": "",
+   "expected": "0 10 0 30 0\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 65,
+  "ch": 34,
+  "sub": "34.1 setjmp and longjmp",
+  "title": "Catch an error with setjmp",
+  "task": "Write void check(int n) that returns normally when n is 0 or positive, and calls longjmp when n is negative. In main, read n and use setjmp. On normal flow print ok n. After a jump print error caught: n.",
+  "hint": "setjmp returns 0 on the first call and the value passed to longjmp after a jump.",
+  "example": {
+   "stdin": "5\n",
+   "expected": "ok 5\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 66,
+  "ch": 34,
+  "sub": "34.2.1 Local Variables and volatile",
+  "title": "Retry with longjmp",
+  "task": "Use setjmp and longjmp to retry. Keep a volatile int tries. Each pass through the setjmp point increments tries and prints try N. Jump back until tries reaches 3, then print done.",
+  "hint": "A local modified after setjmp must be volatile to keep its value reliably across longjmp.",
+  "example": {
+   "stdin": "",
+   "expected": "try 1\ntry 2\ntry 3\ndone\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 67,
+  "ch": 35,
+  "sub": "35.1 and 35.4 Opaque Types Across Files",
+  "title": "Account with a hidden struct",
+  "task": "account.h declares typedef struct Account Account and four functions: account_new, account_deposit, account_balance and account_free. account.c defines struct Account { int balance; }. main.c is given: it reads ints until end of input, deposits each one, and prints the balance. Write account.h and account.c.",
+  "hint": "main.c only sees the incomplete type. Only account.c knows the struct's layout.",
+  "example": {
+   "stdin": "10 20\n",
+   "expected": "30\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n#include \"account.h\"\nint main(void) {\n    Account *a = account_new();\n    int x;\n    while (scanf(\"%d\", &x) == 1) account_deposit(a, x);\n    printf(\"%d\\n\", account_balance(a));\n    account_free(a);\n    return 0;\n}",
+   "account.h": "/* write this file (see the task) */\n",
+   "account.c": "/* write this file (see the task) */\n"
+  }
+ },
+ {
+  "id": 68,
+  "ch": 35,
+  "sub": "35.1 Mutually Referencing Incomplete Types",
+  "title": "Dog and owner",
+  "task": "Declare struct Owner as incomplete, define struct Dog with a pointer to an Owner, then define struct Owner with a pointer to a Dog. Make a dog named Rex owned by Sam. Print 'Rex belongs to Sam' and 'Sam owns Rex' through the pointers. Read no input.",
+  "hint": "Pointers to a type that is not yet defined are allowed, because their size is known.",
+  "example": {
+   "stdin": "",
+   "expected": "Rex belongs to Sam\nSam owns Rex\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 69,
+  "ch": 36,
+  "sub": "36.1-36.4 Complex Arithmetic",
+  "title": "Multiply two complex numbers",
+  "task": "Read four doubles a b c d. Build z = a + b*i and w = c + d*i using double complex. Print the real and imaginary parts of z * w with one decimal, separated by a space.",
+  "hint": "I is the imaginary unit from <complex.h>. creal and cimag extract the parts.",
+  "example": {
+   "stdin": "1 2 3 4\n",
+   "expected": "-5.0 10.0\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 70,
+  "ch": 36,
+  "sub": "36.5 Complex Math",
+  "title": "Magnitude of a complex number",
+  "task": "Read two doubles a and b representing a + bi. Print the magnitude |a + bi| computed with cabs, with two decimals.",
+  "hint": "The magnitude is the distance from the origin, which is the square root of a*a + b*b.",
+  "example": {
+   "stdin": "3 4\n",
+   "expected": "5.00\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 71,
+  "ch": 37,
+  "sub": "37.1 and 37.5 Fixed Width Integers and Format Macros",
+  "title": "Double a 64-bit value",
+  "task": "Read a signed 64-bit integer n using int64_t and SCNd64. Print n * 2 using PRId64 from <inttypes.h>.",
+  "hint": "Plain %d is wrong for int64_t. Use the macros from inttypes.h so the format matches the type on every platform.",
+  "example": {
+   "stdin": "5000000000\n",
+   "expected": "10000000000\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 72,
+  "ch": 37,
+  "sub": "37.4 Limits of Fixed Width Integers",
+  "title": "Narrowing with fixed width types",
+  "task": "Read an int n. Print (uint8_t)n, then (int8_t)n, then INT32_MIN, then UINT16_MAX, one per line.",
+  "hint": "uint8_t wraps modulo 256. Converting an out-of-range value to int8_t is implementation-defined, but gcc wraps like two's complement.",
+  "example": {
+   "stdin": "200\n",
+   "expected": "200\n-56\n-2147483648\n65535\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 73,
+  "ch": 38,
+  "sub": "38.2 and 38.3.1 Time Values and gmtime",
+  "title": "Date from a timestamp",
+  "task": "Read a timestamp t (seconds since 1970-01-01 00:00:00 UTC). Use gmtime to convert it and print the date as YYYY-MM-DD.",
+  "hint": "gmtime counts years from 1900 and months from 0. Use tm_year + 1900 and tm_mon + 1.",
+  "example": {
+   "stdin": "0\n",
+   "expected": "1970-01-01\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 74,
+  "ch": 38,
+  "sub": "38.4 Formatted Date Output",
+  "title": "Format a timestamp with strftime",
+  "task": "Read a timestamp t and print it in UTC using strftime with the format %Y-%m-%d %H:%M:%S.",
+  "hint": "strftime writes into a buffer you supply. Make the buffer big enough for the output.",
+  "example": {
+   "stdin": "0\n",
+   "expected": "1970-01-01 00:00:00\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 75,
+  "ch": 39,
+  "sub": "39.4 and 39.7 Threads and Mutexes",
+  "title": "Four threads, one counter",
+  "task": "Create four threads. Each adds 1 to a shared counter 1000 times, locking a mutex around each increment. Join all threads and print the final counter.",
+  "hint": "Create every thread, then join every thread. Initialize the mutex before the threads start. (C11 threads need a platform that provides threads.h.)",
+  "example": {
+   "stdin": "",
+   "expected": "4000\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 76,
+  "ch": 39,
+  "sub": "39.4 Return Values from Threads",
+  "title": "Sum of thread results",
+  "task": "Create three threads. Thread i returns i * 10 (pass i in through an argument). Join each thread, read its return value, and print the sum of the three return values.",
+  "hint": "thrd_join's second argument is a pointer where the return value is stored.",
+  "example": {
+   "stdin": "",
+   "expected": "30\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 77,
+  "ch": 39,
+  "sub": "39.6 Thread Local Data",
+  "title": "Per-thread counters",
+  "task": "Declare a _Thread_local int counter. Create three threads. Each thread increments its own counter five times and returns its value. Join them and print the sum of the returned values.",
+  "hint": "Each thread gets a separate copy of a _Thread_local variable, so there is no race.",
+  "example": {
+   "stdin": "",
+   "expected": "15\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 78,
+  "ch": 40,
+  "sub": "40.2 and 40.6 Atomic Variables",
+  "title": "Atomic counter",
+  "task": "Use an atomic_int counter starting at 0. Create four threads, each calling atomic_fetch_add once per iteration for 1000 iterations with an increment of 1. Join them and print the final value with atomic_load.",
+  "hint": "atomic_fetch_add returns the old value. You do not need a mutex.",
+  "example": {
+   "stdin": "",
+   "expected": "4000\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 79,
+  "ch": 40,
+  "sub": "40.4 Acquire and Release",
+  "title": "Publish data with release and acquire",
+  "task": "A producer thread sets data = 42, then stores true into an atomic_bool ready using memory_order_release. The main thread spins until it loads ready as true using memory_order_acquire, then prints data after joining the producer.",
+  "hint": "The release store makes the earlier write to data visible to any thread whose acquire load sees the flag.",
+  "example": {
+   "stdin": "",
+   "expected": "42\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 80,
+  "ch": 41,
+  "sub": "41.2 alignas and alignof",
+  "title": "Alignment checks",
+  "task": "Print alignof(double) on one line and alignof(int) on the next. Declare alignas(16) char buf[32] as a local and print aligned if its address is a multiple of 16, otherwise misaligned. Read no input.",
+  "hint": "Cast the address to uintptr_t to take a remainder. The alignment numbers shown are typical for 64-bit systems.",
+  "example": {
+   "stdin": "",
+   "expected": "8\n4\naligned\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ },
+ {
+  "id": 81,
+  "ch": 41,
+  "sub": "41.1 inline and _Noreturn",
+  "title": "Inline helper and a no-return failure",
+  "task": "Write static inline int twice(int x) that returns 2 * x. Write _Noreturn void fail(const char *msg) that prints msg and calls exit(1). Read n. If n is 0 call fail with zero not allowed. Otherwise print twice(n).",
+  "hint": "_Noreturn tells the compiler the function never returns to its caller. exit() never returns.",
+  "example": {
+   "stdin": "0\n",
+   "expected": "zero not allowed\n",
+   "args": [],
+   "env": {}
+  },
+  "starter": {
+   "main.c": "#include <stdio.h>\n\nint main(void) {\n    /* write your program here */\n    return 0;\n}\n"
+  }
+ }
+]

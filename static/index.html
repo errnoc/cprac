@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Practice</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, Arial, sans-serif; color: #222; height: 100vh; display: flex; }
+  #side { width: 270px; min-width: 270px; overflow-y: auto; border-right: 1px solid #ddd; background: #fafafa; padding: 10px; }
+  #side h4 { margin: 14px 0 4px; font-size: 13px; color: #1f3b5c; }
+  #side a { display: block; padding: 4px 8px; font-size: 13px; border-radius: 4px; cursor: pointer; color: #222; text-decoration: none; }
+  #side a:hover { background: #eef3fa; }
+  #side a.cur { background: #cfe0f5; font-weight: 600; }
+  #side a.done::after { content: "  ✓"; color: #2d6a4f; }
+  #main { flex: 1; overflow-y: auto; padding: 18px 28px 40px; }
+  .nav { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .nav .pos { flex: 1; color: #666; font-size: 14px; }
+  button { font: inherit; font-size: 14px; padding: 6px 14px; border: 1px solid #bbb; border-radius: 5px; background: #fff; cursor: pointer; }
+  button:hover { background: #f3f3f3; }
+  button.primary { background: #2d6a4f; border-color: #2d6a4f; color: #fff; }
+  button.primary:hover { background: #245740; }
+  button:disabled { opacity: .45; cursor: default; }
+  .meta { font-size: 13px; color: #6b5b95; margin: 0; }
+  h2 { margin: 4px 0 8px; color: #2d6a4f; font-size: 21px; }
+  .task { font-size: 15px; line-height: 1.5; }
+  pre { background: #f4f4f4; padding: 10px 12px; border-radius: 5px; font-size: 13px; overflow-x: auto; white-space: pre-wrap; }
+  details { margin: 10px 0; font-size: 14px; color: #5a4a00; }
+  summary { cursor: pointer; }
+  .tabs { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
+  .tabs button.on { background: #dbe7f5; border-color: #7a9cc4; }
+  textarea#editor { width: 100%; height: 340px; font-family: "Courier New", Consolas, monospace; font-size: 14px; line-height: 1.4; padding: 10px; border: 1px solid #bbb; border-radius: 5px; margin-top: 8px; tab-size: 4; resize: vertical; }
+  .bar { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; align-items: center; }
+  .result { margin-top: 14px; }
+  .score { font-size: 17px; font-weight: 600; margin: 6px 0; }
+  .score.ok { color: #2d6a4f; }
+  .score.bad { color: #a33; }
+  .case { border-left: 4px solid #ccc; padding: 6px 10px; margin: 6px 0; font-size: 14px; }
+  .case.pass { border-color: #2d6a4f; }
+  .case.fail { border-color: #a33; }
+  .label { font-size: 12px; color: #666; margin-top: 4px; }
+  .err { color: #a33; }
+  .sol-note { font-size: 13px; color: #a33; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div id="side"></div>
+
+<div id="main">
+  <div class="nav">
+    <button id="prev">&larr; Previous</button>
+    <div class="pos" id="pos"></div>
+    <button id="next">Next &rarr;</button>
+  </div>
+
+  <p class="meta" id="meta"></p>
+  <h2 id="title"></h2>
+  <div class="task" id="task"></div>
+
+  <p class="label">Example</p>
+  <pre id="example"></pre>
+
+  <details>
+    <summary>Hint</summary>
+    <div id="hint"></div>
+  </details>
+
+  <div class="tabs" id="tabs"></div>
+  <textarea id="editor" spellcheck="false"></textarea>
+
+  <div class="bar">
+    <button class="primary" id="run">Run tests (Ctrl+Enter)</button>
+    <button id="reset">Reset code</button>
+    <button id="showsol">Show solution</button>
+  </div>
+
+  <div id="solution" class="hidden">
+    <p class="sol-note">Try again later without looking. Your saved code is not changed by this.</p>
+    <div id="solbody"></div>
+  </div>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+let EX = [];
+let idx = 0;
+let files = {};
+let curFile = "";
+let solved = new Set(JSON.parse(localStorage.getItem("cp_solved") || "[]"));
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s);
+
+function saveCode() {
+  const ex = EX[idx];
+  localStorage.setItem("cp_code_" + ex.id, JSON.stringify(files));
+}
+
+function loadCode(ex) {
+  const saved = localStorage.getItem("cp_code_" + ex.id);
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    // make sure every starter file still exists
+    for (const name of Object.keys(ex.starter)) if (!(name in parsed)) parsed[name] = ex.starter[name];
+    return parsed;
+  }
+  return JSON.parse(JSON.stringify(ex.starter));
+}
+
+function buildSide() {
+  const side = $("side");
+  side.innerHTML = "";
+  let ch = null;
+  EX.forEach((e, i) => {
+    if (e.ch !== ch) {
+      ch = e.ch;
+      const h = document.createElement("h4");
+      h.textContent = "Chapter " + ch;
+      side.appendChild(h);
+    }
+    const a = document.createElement("a");
+    a.textContent = e.title;
+    a.title = e.sub;
+    a.className = (i === idx ? "cur " : "") + (solved.has(e.id) ? "done" : "");
+    a.onclick = () => show(i);
+    side.appendChild(a);
+  });
+}
+
+function show(i) {
+  if (i < 0 || i >= EX.length) return;
+  idx = i;
+  const ex = EX[i];
+  files = loadCode(ex);
+  curFile = Object.keys(files)[0];
+  location.hash = "ex=" + ex.id;
+
+  $("pos").textContent = "Exercise " + ex.id + " of " + EX.length;
+  $("prev").disabled = i === 0;
+  $("next").disabled = i === EX.length - 1;
+  $("meta").textContent = "Chapter " + ex.ch + "  |  " + ex.sub;
+  $("title").textContent = ex.title;
+  $("task").textContent = ex.task;
+  $("hint").textContent = ex.hint;
+
+  const exm = ex.example;
+  let txt = "";
+  if (exm.args && exm.args.length) txt += "Command line: ./prog " + exm.args.join(" ") + "\n";
+  if (exm.env && Object.keys(exm.env).length) txt += "Environment: " + Object.entries(exm.env).map(([k, v]) => k + "=" + v).join(", ") + "\n";
+  txt += "Input:  " + (exm.stdin ? exm.stdin.replace(/\n$/, "") : "(none)") + "\n";
+  txt += "Output: " + exm.expected.replace(/\n$/, "");
+  $("example").textContent = txt;
+
+  $("solution").classList.add("hidden");
+  $("solbody").textContent = "";
+  $("result").innerHTML = "";
+  renderTabs();
+  $("editor").value = files[curFile];
+  buildSide();
+  window.scrollTo(0, 0);
+  $("main").scrollTop = 0;
+}
+
+function renderTabs() {
+  const tabs = $("tabs");
+  tabs.innerHTML = "";
+  const names = Object.keys(files);
+  if (names.length > 1) {
+    names.forEach((name) => {
+      const b = document.createElement("button");
+      b.textContent = name;
+      b.className = name === curFile ? "on" : "";
+      b.onclick = () => { curFile = name; $("editor").value = files[name]; renderTabs(); };
+      tabs.appendChild(b);
+    });
+  } else {
+    const b = document.createElement("span");
+    b.className = "meta";
+    b.textContent = "File: " + curFile;
+    tabs.appendChild(b);
+  }
+}
+
+function setStatus(msg) { $("result").innerHTML = ""; const p = document.createElement("p"); p.textContent = msg; $("result").appendChild(p); }
+
+async function runCode() {
+  setStatus("Compiling and running...");
+  let data;
+  try {
+    const res = await fetch("/api/run", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: EX[idx].id, files: files }),
+    });
+    data = await res.json();
+  } catch (err) {
+    setStatus("Could not reach the server. Is server.py still running?");
+    return;
+  }
+  const out = $("result");
+  out.innerHTML = "";
+  if (data.error) { const p = document.createElement("p"); p.className = "err"; p.textContent = data.error; out.appendChild(p); return; }
+
+  if (!data.compile_ok) {
+    const h = document.createElement("p");
+    h.className = "score bad";
+    h.textContent = "Compile error. Fix it and run again.";
+    out.appendChild(h);
+    const pre = document.createElement("pre");
+    pre.textContent = data.compile_output;
+    out.appendChild(pre);
+    return;
+  }
+
+  const allPass = data.passed === data.total;
+  const score = document.createElement("p");
+  score.className = "score " + (allPass ? "ok" : "bad");
+  score.textContent = allPass ? "All " + data.total + " tests passed. Well done!" : data.passed + " of " + data.total + " tests passed.";
+  out.appendChild(score);
+
+  if (data.compile_output) {
+    const w = document.createElement("pre");
+    w.textContent = "Compiler warnings:\n" + data.compile_output;
+    out.appendChild(w);
+  }
+
+  data.results.forEach((r) => {
+    const box = document.createElement("div");
+    box.className = "case " + (r.pass ? "pass" : "fail");
+    if (r.pass) {
+      box.textContent = "Test " + r.n + ": passed";
+    } else {
+      let html = "Test " + r.n + ": failed";
+      box.textContent = html;
+      const addPre = (label, text) => {
+        const l = document.createElement("div");
+        l.className = "label";
+        l.textContent = label;
+        box.appendChild(l);
+        const p = document.createElement("pre");
+        p.textContent = text === "" ? "(nothing)" : text;
+        box.appendChild(p);
+      };
+      if (r.args && r.args.length) addPre("Command line arguments", r.args.join(" "));
+      addPre("Input", r.stdin);
+      addPre("Expected output", r.expected);
+      addPre("Your output", r.got);
+    }
+    out.appendChild(box);
+  });
+
+  if (allPass && !solved.has(EX[idx].id)) {
+    solved.add(EX[idx].id);
+    localStorage.setItem("cp_solved", JSON.stringify([...solved]));
+    buildSide();
+  }
+}
+
+async function showSolution() {
+  const res = await fetch("/api/solution?id=" + EX[idx].id);
+  const data = await res.json();
+  const body = $("solbody");
+  body.innerHTML = "";
+  Object.entries(data.solution).forEach(([name, content]) => {
+    const label = document.createElement("p");
+    label.className = "label";
+    label.textContent = "File: " + name;
+    body.appendChild(label);
+    const pre = document.createElement("pre");
+    pre.textContent = content;
+    body.appendChild(pre);
+  });
+  $("solution").classList.remove("hidden");
+}
+
+$("editor").addEventListener("input", (e) => {
+  files[curFile] = e.target.value;
+  saveCode();
+});
+
+$("editor").addEventListener("keydown", (e) => {
+  if (e.key === "Tab") {
+    e.preventDefault();
+    const t = e.target;
+    const s = t.selectionStart;
+    t.value = t.value.slice(0, s) + "    " + t.value.slice(t.selectionEnd);
+    t.selectionStart = t.selectionEnd = s + 4;
+    files[curFile] = t.value;
+    saveCode();
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+    e.preventDefault();
+    runCode();
+  }
+});
+
+$("run").onclick = runCode;
+$("prev").onclick = () => show(idx - 1);
+$("next").onclick = () => show(idx + 1);
+$("reset").onclick = () => {
+  if (!confirm("Reset this exercise to the starting code? Your current code will be lost.")) return;
+  files = JSON.parse(JSON.stringify(EX[idx].starter));
+  curFile = Object.keys(files)[0];
+  saveCode();
+  $("editor").value = files[curFile];
+  renderTabs();
+};
+$("showsol").onclick = showSolution;
+
+window.addEventListener("hashchange", () => {
+  const m = location.hash.match(/ex=(\d+)/);
+  if (m) {
+    const i = EX.findIndex((e) => e.id === parseInt(m[1], 10));
+    if (i >= 0 && i !== idx) show(i);
+  }
+});
+
+(async function init() {
+  const res = await fetch("/api/exercises");
+  EX = await res.json();
+  const m = location.hash.match(/ex=(\d+)/);
+  const start = m ? EX.findIndex((e) => e.id === parseInt(m[1], 10)) : 0;
+  show(start >= 0 ? start : 0);
+})();
+</script>
+</body>
+</html>

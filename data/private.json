@@ -1,0 +1,1911 @@
+[
+ {
+  "id": 1,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    char name[100];\n    if (scanf(\"%99s\", name) != 1) return 1;\n    printf(\"Hello, %s!\\n\", name);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "Ada\n",
+    "expected": "Hello, Ada!\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "World\n",
+    "expected": "Hello, World!\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "C\n",
+    "expected": "Hello, C!\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint square(int n);\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    printf(\"%d\\n\", square(n));\n    return 0;\n}\nint square(int n) { return n * n; }"
+  },
+  "tests": [
+   {
+    "stdin": "5\n",
+    "expected": "25\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-3\n",
+    "expected": "9\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0\n",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    printf(\"%d\\n%d\\n%.2f\\n\", a + b, a * b, (double)a / b);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "7 2\n",
+    "expected": "9\n14\n3.50\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-7 2\n",
+    "expected": "-5\n-14\n-3.50\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "10 4\n",
+    "expected": "14\n40\n2.50\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    int a, b, c;\n    if (scanf(\"%d %d %d\", &a, &b, &c) != 3) return 1;\n    int m = a > b ? a : b;\n    m = m > c ? m : c;\n    printf(\"%d\\n\", m);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3 9 4\n",
+    "expected": "9\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-1 -5 -2\n",
+    "expected": "-1\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "7 7 7\n",
+    "expected": "7\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    char op;\n    int a, b;\n    if (scanf(\" %c %d %d\", &op, &a, &b) != 3) return 1;\n    switch (op) {\n    case '+': printf(\"%d\\n\", a + b); break;\n    case '-': printf(\"%d\\n\", a - b); break;\n    case '*': printf(\"%d\\n\", a * b); break;\n    case '/':\n        if (b == 0) printf(\"error\\n\");\n        else printf(\"%d\\n\", a / b);\n        break;\n    default:\n        printf(\"unknown\\n\");\n    }\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "+ 2 3\n",
+    "expected": "5\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "/ 7 0\n",
+    "expected": "error\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "/ 7 2\n",
+    "expected": "3\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "% 1 1\n",
+    "expected": "unknown\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "* -4 5\n",
+    "expected": "-20\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "solution": {
+   "main.c": "#include <stdio.h>\nvoid try_swap(int a, int b) {\n    int t = a; a = b; b = t;\n    printf(\"inside: %d %d\\n\", a, b);\n}\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    try_swap(a, b);\n    printf(\"outside: %d %d\\n\", a, b);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3 7\n",
+    "expected": "inside: 7 3\noutside: 3 7\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1 1\n",
+    "expected": "inside: 1 1\noutside: 1 1\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-2 9\n",
+    "expected": "inside: 9 -2\noutside: -2 9\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "solution": {
+   "main.c": "#include <stdio.h>\ndouble average(const int a[], int n);\nvoid print_banner(void);\nint main(void) {\n    int a[100], n;\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    print_banner();\n    printf(\"%.2f\\n\", average(a, n));\n    return 0;\n}\ndouble average(const int a[], int n) {\n    long long s = 0;\n    for (int i = 0; i < n; i++) s += a[i];\n    return (double)s / n;\n}\nvoid print_banner(void) { printf(\"Averages:\\n\"); }"
+  },
+  "tests": [
+   {
+    "stdin": "3\n1 2 4\n",
+    "expected": "Averages:\n2.33\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "2\n5 6\n",
+    "expected": "Averages:\n5.50\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1\n-4\n",
+    "expected": "Averages:\n-4.00\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "solution": {
+   "main.c": "#include <stdio.h>\nvoid add_ten(int *p) { *p += 10; }\nint main(void) {\n    int x;\n    if (scanf(\"%d\", &x) != 1) return 1;\n    add_ten(&x);\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "5\n",
+    "expected": "15\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-10\n",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0\n",
+    "expected": "10\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint *larger(int *a, int *b) {\n    if (a == NULL || b == NULL) return NULL;\n    return *a >= *b ? a : b;\n}\nint main(void) {\n    int x, y;\n    if (scanf(\"%d %d\", &x, &y) != 2) return 1;\n    int *px = x < 0 ? NULL : &x;\n    int *r = larger(px, &y);\n    if (r == NULL) printf(\"none\\n\");\n    else printf(\"%d\\n\", *r);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3 9\n",
+    "expected": "9\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-1 4\n",
+    "expected": "none\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "8 8\n",
+    "expected": "8\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    int a[100];\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n        sum += a[i];\n    }\n    printf(\"%d\\n%d\\n%zu\\n\", sum, n, sizeof a / sizeof a[0]);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "4\n1 2 3 4\n",
+    "expected": "10\n4\n100\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1\n-5\n",
+    "expected": "-5\n1\n100\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "3\n0 0 7\n",
+    "expected": "7\n3\n100\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "solution": {
+   "main.c": "#include <stdio.h>\nvoid transpose(int r, int c, int m[r][c], int t[c][r]) {\n    for (int i = 0; i < r; i++)\n        for (int j = 0; j < c; j++)\n            t[j][i] = m[i][j];\n}\nint main(void) {\n    int r, c;\n    if (scanf(\"%d %d\", &r, &c) != 2) return 1;\n    int m[r][c], t[c][r];\n    for (int i = 0; i < r; i++)\n        for (int j = 0; j < c; j++)\n            if (scanf(\"%d\", &m[i][j]) != 1) return 1;\n    transpose(r, c, m, t);\n    for (int i = 0; i < c; i++) {\n        for (int j = 0; j < r; j++)\n            printf(j ? \" %d\" : \"%d\", t[i][j]);\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "2 3\n1 2 3\n4 5 6\n",
+    "expected": "1 4\n2 5\n3 6\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1 1\n9\n",
+    "expected": "9\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "3 2\n1 2\n3 4\n5 6\n",
+    "expected": "1 3 5\n2 4 6\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    char s[100];\n    if (scanf(\"%99s\", s) != 1) return 1;\n    int n = 0;\n    while (s[n] != '\\0') n++;\n    printf(\"%d\\n\", n);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "hello\n",
+    "expected": "5\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "a\n",
+    "expected": "1\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "abcdefghij\n",
+    "expected": "10\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char a[100], b[100];\n    if (scanf(\"%99s\", a) != 1) return 1;\n    strcpy(b, a);\n    size_t n = strlen(b);\n    for (size_t i = 0, j = n - 1; i < j; i++, j--) {\n        char t = b[i]; b[i] = b[j]; b[j] = t;\n    }\n    printf(\"%s\\n%s\\n\", a, b);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "hello\n",
+    "expected": "hello\nolleh\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "a\n",
+    "expected": "a\na\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "abba\n",
+    "expected": "abba\nabba\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "solution": {
+   "main.c": "#include <stdio.h>\nstruct Point { int x, y; };\nint main(void) {\n    int x1, y1, x2, y2;\n    if (scanf(\"%d %d %d %d\", &x1, &y1, &x2, &y2) != 4) return 1;\n    struct Point p = { .x = x1, .y = y1 };\n    struct Point q = { x2, y2 };\n    int dx = p.x - q.x, dy = p.y - q.y;\n    printf(\"%d\\n\", dx * dx + dy * dy);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "0 0 3 4\n",
+    "expected": "25\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1 1 1 1\n",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-2 5 2 1\n",
+    "expected": "32\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "solution": {
+   "main.c": "#include <stdio.h>\nstruct Point { int x, y; };\nvoid move(struct Point *p, int dx, int dy) {\n    p->x += dx;\n    p->y += dy;\n}\nint main(void) {\n    struct Point p;\n    int dx, dy;\n    if (scanf(\"%d %d %d %d\", &p.x, &p.y, &dx, &dy) != 4) return 1;\n    move(&p, dx, dy);\n    printf(\"%d %d\\n\", p.x, p.y);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "1 2 3 4\n",
+    "expected": "4 6\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0 0 -1 -1\n",
+    "expected": "-1 -1\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "5 5 0 0\n",
+    "expected": "5 5\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    FILE *out = fopen(\"numbers.txt\", \"w\");\n    if (!out) return 1;\n    int n;\n    while (scanf(\"%d\", &n) == 1) fprintf(out, \"%d\\n\", n);\n    fclose(out);\n    FILE *in = fopen(\"numbers.txt\", \"r\");\n    if (!in) return 1;\n    int sum = 0, v;\n    while (fscanf(in, \"%d\", &v) == 1) sum += v;\n    fclose(in);\n    printf(\"%d\\n\", sum);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "1 2 3\n",
+    "expected": "6\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "10\n-4\n",
+    "expected": "6\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "solution": {
+   "main.c": "#include <stdio.h>\nstruct Pair { int a; int b; };\nint main(void) {\n    struct Pair p;\n    if (scanf(\"%d %d\", &p.a, &p.b) != 2) return 1;\n    FILE *f = fopen(\"pair.bin\", \"wb\");\n    if (!f) return 1;\n    fwrite(&p, sizeof p, 1, f);\n    fclose(f);\n    struct Pair q;\n    f = fopen(\"pair.bin\", \"rb\");\n    if (!f) return 1;\n    if (fread(&q, sizeof q, 1, f) != 1) return 1;\n    fclose(f);\n    printf(\"%d %d\\n\", q.a, q.b);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "7 8\n",
+    "expected": "7 8\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-1 100\n",
+    "expected": "-1 100\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "solution": {
+   "main.c": "#include <stdio.h>\ntypedef struct { int w; int h; } Rect;\nint main(void) {\n    Rect r;\n    if (scanf(\"%d %d\", &r.w, &r.h) != 2) return 1;\n    printf(\"%d\\n%d\\n\", r.w * r.h, 2 * (r.w + r.h));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3 4\n",
+    "expected": "12\n14\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1 1\n",
+    "expected": "1\n4\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "10 2\n",
+    "expected": "20\n24\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "solution": {
+   "main.c": "#include <stdio.h>\ntypedef int Triple[3];\nlong dot(Triple x, Triple y) {\n    return (long)x[0] * y[0] + (long)x[1] * y[1] + (long)x[2] * y[2];\n}\nint main(void) {\n    Triple a, b;\n    for (int i = 0; i < 3; i++) if (scanf(\"%d\", &a[i]) != 1) return 1;\n    for (int i = 0; i < 3; i++) if (scanf(\"%d\", &b[i]) != 1) return 1;\n    printf(\"%ld\\n\", dot(a, b));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "1 2 3 4 5 6\n",
+    "expected": "32\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1 0 0 0 1 0\n",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-1 -1 -1 2 2 2\n",
+    "expected": "-6\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    int a[100], n;\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", a + i) != 1) return 1;\n    int *p = a + n;\n    while (p != a) {\n        --p;\n        printf(p == a ? \"%d\\n\" : \"%d \", *p);\n    }\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "4\n1 2 3 4\n",
+    "expected": "4 3 2 1\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1\n9\n",
+    "expected": "9\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "3\n-1 0 5\n",
+    "expected": "5 0 -1\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    char s[100];\n    if (scanf(\"%99s\", s) != 1) return 1;\n    char *p = s;\n    while (*p != '\\0' && *p != 'x') p++;\n    if (*p == '\\0') printf(\"-1\\n\");\n    else printf(\"%td\\n\", p - s);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "abxcd\n",
+    "expected": "2\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "abc\n",
+    "expected": "-1\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "xx\n",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 1) return 1;\n    int *a = malloc(n * sizeof *a);\n    if (!a) { printf(\"out of memory\\n\"); return 1; }\n    for (int i = 0; i < n; i++) a[i] = i * i;\n    for (int i = 0; i < n; i++) printf(i ? \" %d\" : \"%d\", a[i]);\n    printf(\"\\n\");\n    free(a);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "4\n",
+    "expected": "0 1 4 9\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1\n",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "6\n",
+    "expected": "0 1 4 9 16 25\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    size_t cap = 2, n = 0;\n    int *a = malloc(cap * sizeof *a);\n    if (!a) return 1;\n    int v;\n    while (scanf(\"%d\", &v) == 1) {\n        if (n == cap) {\n            int *tmp = realloc(a, cap * 2 * sizeof *a);\n            if (!tmp) { free(a); return 1; }\n            a = tmp;\n            cap *= 2;\n        }\n        a[n++] = v;\n    }\n    long long sum = 0;\n    for (size_t i = 0; i < n; i++) sum += a[i];\n    printf(\"%zu %lld\\n\", n, sum);\n    free(a);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "5 6 7\n",
+    "expected": "3 18\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "",
+    "expected": "0 0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1 2 3 4 5 6 7 8 9 10\n",
+    "expected": "10 55\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int total = n;\n    {\n        int total = n * 2;\n        printf(\"inner %d\\n\", total);\n    }\n    printf(\"outer %d\\n\", total);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "5\n",
+    "expected": "inner 10\nouter 5\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0\n",
+    "expected": "inner 0\nouter 0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-3\n",
+    "expected": "inner -6\nouter -3\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "solution": {
+   "main.c": "#include <stdio.h>\nstatic int last_id = 99;\nint next_id(void) { return ++last_id; }\nint main(void) {\n    int k;\n    if (scanf(\"%d\", &k) != 1) return 1;\n    for (int i = 0; i < k; i++) printf(\"%d\\n\", next_id());\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3\n",
+    "expected": "100\n101\n102\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1\n",
+    "expected": "100\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0\n",
+    "expected": "",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    unsigned int x;\n    if (scanf(\"%u\", &x) != 1) return 1;\n    printf(\"%u\\n\", x - 1);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "0\n",
+    "expected": "4294967295\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "5\n",
+    "expected": "4\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1\n",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <math.h>\nint main(void) {\n    double a, b, c;\n    if (scanf(\"%lf %lf %lf\", &a, &b, &c) != 3) return 1;\n    printf(fabs(a + b - c) < 1e-9 ? \"equal\\n\" : \"different\\n\");\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "0.1 0.2 0.3\n",
+    "expected": "equal\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1 2 4\n",
+    "expected": "different\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1.5 2.5 4\n",
+    "expected": "equal\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    char s[100];\n    if (scanf(\"%99s\", s) != 1) return 1;\n    char *end;\n    long v = strtol(s, &end, 10);\n    if (end == s || *end != '\\0') printf(\"invalid\\n\");\n    else printf(\"%ld\\n\", v * 2);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "21\n",
+    "expected": "42\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "abc\n",
+    "expected": "invalid\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "7x\n",
+    "expected": "invalid\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-4\n",
+    "expected": "-8\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    printf(\"%d\\n%d\\n\", (unsigned char)n, (int)(n / 2.0));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "300\n",
+    "expected": "44\n150\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-7\n",
+    "expected": "249\n-3\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "9\n",
+    "expected": "9\n4\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint sum_const(const int *a, int n) {\n    int s = 0;\n    for (int i = 0; i < n; i++) s += a[i];\n    return s;\n}\nint main(void) {\n    int a[100], n;\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n > 100) return 1;\n    for (int i = 0; i < n; i++) if (scanf(\"%d\", &a[i]) != 1) return 1;\n    printf(\"%d\\n\", sum_const(a, n));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3\n1 2 3\n",
+    "expected": "6\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0\n",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "2\n-5 5\n",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint add_arrays(int *restrict out, const int *restrict a, const int *restrict b, int n) {\n    static int calls = 0;\n    calls++;\n    for (int i = 0; i < n; i++) out[i] = a[i] + b[i];\n    return calls;\n}\nint main(void) {\n    int a[100], b[100], out[100], n;\n    if (scanf(\"%d\", &n) != 1 || n < 0 || n > 100) return 1;\n    for (int i = 0; i < n; i++) if (scanf(\"%d\", &a[i]) != 1) return 1;\n    for (int i = 0; i < n; i++) if (scanf(\"%d\", &b[i]) != 1) return 1;\n    int c = add_arrays(out, a, b, n);\n    for (int i = 0; i < n; i++) printf(\"%d\\n\", out[i]);\n    printf(\"calls %d\\n\", c);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3\n1 2 3\n10 20 30\n",
+    "expected": "11\n22\n33\ncalls 1\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1\n-1\n1\n",
+    "expected": "0\ncalls 1\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0\n",
+    "expected": "calls 1\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include \"stack.h\"\n#include \"stack.h\"\nint main(void) {\n    int v;\n    while (scanf(\"%d\", &v) == 1) {\n        if (v > 0) push(v);\n        else if (v == 0) {\n            if (is_empty()) printf(\"empty\\n\");\n            else printf(\"%d\\n\", pop());\n        }\n    }\n    return 0;\n}",
+   "stack.h": "#ifndef STACK_H\n#define STACK_H\nvoid push(int v);\nint pop(void);\nint is_empty(void);\n#endif",
+   "stack.c": "#include \"stack.h\"\n#define MAX 100\nstatic int data[MAX];\nstatic int top = 0;\nvoid push(int v) { if (top < MAX) data[top++] = v; }\nint pop(void) { return data[--top]; }\nint is_empty(void) { return top == 0; }"
+  },
+  "tests": [
+   {
+    "stdin": "1 2 0 0 0 5 0\n",
+    "expected": "2\n1\nempty\n5\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0\n",
+    "expected": "empty\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "3 0 0\n",
+    "expected": "3\nempty\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "solution": {
+   "main.c": "#include <stdio.h>\nextern int shared;\nint bump(void);\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    for (int i = 0; i < n; i++) bump();\n    printf(\"shared=%d\\n\", shared);\n    return 0;\n}",
+   "counter.c": "int shared = 0;\nstatic int calls = 0;\nint bump(void) {\n    calls++;\n    shared += 2;\n    return calls;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3\n",
+    "expected": "shared=6\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0\n",
+    "expected": "shared=0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1\n",
+    "expected": "shared=2\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <string.h>\nint main(int argc, char *argv[]) {\n    if (argc < 2) {\n        printf(\"usage\\n\");\n        return 1;\n    }\n    char *best = argv[1];\n    for (int i = 2; i < argc; i++)\n        if (strlen(argv[i]) > strlen(best)) best = argv[i];\n    printf(\"%d\\n%s\\n\", argc - 1, best);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "3\nbbb\n",
+    "args": [
+     "a",
+     "bbb",
+     "cc"
+    ],
+    "env": {}
+   },
+   {
+    "stdin": "",
+    "expected": "usage\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "",
+    "expected": "1\nhello\n",
+    "args": [
+     "hello"
+    ],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    char name[100];\n    if (scanf(\"%99s\", name) != 1) return 1;\n    char *p = getenv(\"GREETING_PREFIX\");\n    if (p) printf(\"%s %s\\n\", p, name);\n    else printf(\"Hello %s\\n\", name);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "Ana\n",
+    "expected": "Hi Ana\n",
+    "args": [],
+    "env": {
+     "GREETING_PREFIX": "Hi"
+    }
+   },
+   {
+    "stdin": "Ana\n",
+    "expected": "Hello Ana\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#define MAX_OF(a, b) (((a) > (b)) ? (a) : (b))\n#define SQUARE(x) ((x) * (x))\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    printf(\"%d\\n%d\\n\", MAX_OF(a, b), SQUARE(a + b));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "2 3\n",
+    "expected": "3\n25\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-1 -4\n",
+    "expected": "-1\n25\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "5 5\n",
+    "expected": "5\n100\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#define PRINT_VAR(v) printf(\"%s = %d\\n\", #v, v)\n#define MAKE_NAME(p, n) p##n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    PRINT_VAR(a);\n    PRINT_VAR(b);\n    int MAKE_NAME(val, 1) = a + b;\n    printf(\"sum = %d\\n\", val1);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3 -4\n",
+    "expected": "a = 3\nb = -4\nsum = -1\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "10 5\n",
+    "expected": "a = 10\nb = 5\nsum = 15\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0 0\n",
+    "expected": "a = 0\nb = 0\nsum = 0\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdlib.h>\nstruct Vec { int len; int data[]; };\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 0) return 1;\n    struct Vec *v = malloc(sizeof *v + n * sizeof v->data[0]);\n    if (!v) return 1;\n    v->len = n;\n    long long s = 0;\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &v->data[i]) != 1) return 1;\n        s += v->data[i];\n    }\n    printf(\"%lld\\n%d\\n\", s, v->len);\n    free(v);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3\n1 2 3\n",
+    "expected": "6\n3\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0\n",
+    "expected": "0\n0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "2\n-4 10\n",
+    "expected": "6\n2\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stddef.h>\nstruct Mixed { char c; int i; double d; };\nint main(void) {\n    printf(\"%zu\\n%zu\\n%zu\\n\", sizeof(struct Mixed), offsetof(struct Mixed, i), offsetof(struct Mixed, d));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "16\n4\n8\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    char w[100];\n    if (scanf(\"%99s\", w) != 1) return 1;\n    printf(\"\\\"%s\\\"\\n\\t%s\\n\\\\n\\n\", w, w);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "hi\n",
+    "expected": "\"hi\"\n\thi\n\\n\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "C\n",
+    "expected": "\"C\"\n\tC\n\\n\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    printf(\"\\x41 \\101 \\x61\\n\");\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "A A a\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "solution": {
+   "main.c": "#include <stdio.h>\nenum Day { MON, TUE, WED, THU, FRI, SAT, SUN };\nint main(void) {\n    int d;\n    if (scanf(\"%d\", &d) != 1) return 1;\n    if (d < MON || d > SUN) { printf(\"invalid\\n\"); return 0; }\n    enum Day day = d;\n    switch (day) {\n    case MON: puts(\"Monday\"); break;\n    case TUE: puts(\"Tuesday\"); break;\n    case WED: puts(\"Wednesday\"); break;\n    case THU: puts(\"Thursday\"); break;\n    case FRI: puts(\"Friday\"); break;\n    case SAT: puts(\"Saturday\"); break;\n    case SUN: puts(\"Sunday\"); break;\n    }\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "0\n",
+    "expected": "Monday\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "6\n",
+    "expected": "Sunday\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "7\n",
+    "expected": "invalid\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-1\n",
+    "expected": "invalid\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "solution": {
+   "main.c": "#include <stdio.h>\nenum Size { SMALL = 1, MEDIUM, LARGE = 10, HUGE };\nint main(void) {\n    printf(\"%d\\n%d\\n%d\\n%d\\n\", SMALL, MEDIUM, LARGE, HUGE);\n    printf(\"%d\\n\", SMALL + MEDIUM + LARGE + HUGE);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "1\n2\n10\n11\n24\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "solution": {
+   "main.c": "#include <stdio.h>\nvoid set_target(int **pp, int *target) { *pp = target; }\nint main(void) {\n    int a, b;\n    int *p;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    p = &a;\n    set_target(&p, &b);\n    printf(\"%d\\n\", *p);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3 9\n",
+    "expected": "9\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-2 -7\n",
+    "expected": "-7\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0 1\n",
+    "expected": "1\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint add(int a, int b) { return a + b; }\nint sub(int a, int b) { return a - b; }\nint mul(int a, int b) { return a * b; }\nint main(void) {\n    int (*ops[])(int, int) = { add, sub, mul };\n    char op;\n    int a, b;\n    if (scanf(\" %c %d %d\", &op, &a, &b) != 3) return 1;\n    int idx = op == 'a' ? 0 : op == 's' ? 1 : op == 'm' ? 2 : -1;\n    if (idx < 0) printf(\"unknown\\n\");\n    else printf(\"%d\\n\", ops[idx](a, b));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "a 2 3\n",
+    "expected": "5\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "s 2 3\n",
+    "expected": "-1\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "m -4 6\n",
+    "expected": "-24\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "x 1 1\n",
+    "expected": "unknown\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    unsigned n;\n    if (scanf(\"%u\", &n) != 1) return 1;\n    int c = 0;\n    for (unsigned m = n; m; m &= m - 1) c++;\n    printf(\"%d\\n\", c);\n    printf(c == 1 ? \"power of two\\n\" : \"not\\n\");\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "13\n",
+    "expected": "3\nnot\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "8\n",
+    "expected": "1\npower of two\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0\n",
+    "expected": "0\nnot\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    unsigned x;\n    int k;\n    if (scanf(\"%u %d\", &x, &k) != 2) return 1;\n    printf(\"%u\\n%u\\n%u\\n\", x << k, x >> k, (x >> k) & 1u);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3 2\n",
+    "expected": "12\n0\n0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "5 1\n",
+    "expected": "10\n2\n0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "6 1\n",
+    "expected": "12\n3\n1\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdarg.h>\nint sum(int count, ...) {\n    va_list ap;\n    va_start(ap, count);\n    int s = 0;\n    for (int i = 0; i < count; i++) s += va_arg(ap, int);\n    va_end(ap);\n    return s;\n}\nint main(void) {\n    int x, y, z;\n    if (scanf(\"%d %d %d\", &x, &y, &z) != 3) return 1;\n    printf(\"%d\\n%d\\n\", sum(2, x, y), sum(3, x, y, z));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "1 2 3\n",
+    "expected": "3\n6\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-1 5 10\n",
+    "expected": "4\n14\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0 0 0\n",
+    "expected": "0\n0\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdarg.h>\nvoid logf_(const char *fmt, ...) {\n    va_list ap;\n    va_start(ap, fmt);\n    printf(\"[log] \");\n    vprintf(fmt, ap);\n    printf(\"\\n\");\n    va_end(ap);\n}\nint main(void) {\n    int n, m;\n    if (scanf(\"%d %d\", &n, &m) != 2) return 1;\n    logf_(\"n=%d m=%d\", n, m);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3 4\n",
+    "expected": "[log] n=3 m=4\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0 -1\n",
+    "expected": "[log] n=0 m=-1\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <locale.h>\nint main(void) {\n    double d;\n    if (!setlocale(LC_ALL, \"C\")) return 1;\n    if (scanf(\"%lf\", &d) != 1) return 1;\n    printf(\"%.2f\\n%s\\n\", d, localeconv()->decimal_point);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3.14159\n",
+    "expected": "3.14\n.\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "2\n",
+    "expected": "2.00\n.\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-0.5\n",
+    "expected": "-0.50\n.\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 51,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char s[200];\n    if (scanf(\"%199s\", s) != 1) return 1;\n    size_t bytes = strlen(s), cps = 0;\n    for (size_t i = 0; i < bytes; i++)\n        if (((unsigned char)s[i] & 0xC0) != 0x80) cps++;\n    printf(\"%zu\\n%zu\\n\", bytes, cps);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "héllo\n",
+    "expected": "6\n5\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "abc\n",
+    "expected": "3\n3\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "€uro\n",
+    "expected": "6\n4\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 52,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    char buf[10];\n    if (scanf(\"%9s\", buf) != 1) return 1;\n    const unsigned char *s = (const unsigned char *)buf;\n    unsigned cp;\n    if (s[0] < 0x80)\n        cp = s[0];\n    else if ((s[0] & 0xE0) == 0xC0)\n        cp = ((s[0] & 0x1Fu) << 6) | (s[1] & 0x3Fu);\n    else if ((s[0] & 0xF0) == 0xE0)\n        cp = ((s[0] & 0x0Fu) << 12) | ((s[1] & 0x3Fu) << 6) | (s[2] & 0x3Fu);\n    else\n        cp = ((s[0] & 0x07u) << 18) | ((s[1] & 0x3Fu) << 12) | ((s[2] & 0x3Fu) << 6) | (s[3] & 0x3Fu);\n    printf(\"U+%04X\\n\", cp);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "A\n",
+    "expected": "U+0041\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "é\n",
+    "expected": "U+00E9\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "€\n",
+    "expected": "U+20AC\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 53,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdlib.h>\nvoid first(void) { puts(\"first\"); }\nvoid second(void) { puts(\"second\"); }\nint main(void) {\n    atexit(first);\n    atexit(second);\n    puts(\"main\");\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "main\nsecond\nfirst\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 54,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdlib.h>\nvoid cleanup(void) { puts(\"cleanup\"); }\nint main(void) {\n    atexit(cleanup);\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    if (n < 0) {\n        puts(\"negative\");\n        exit(EXIT_FAILURE);\n    }\n    puts(\"ok\");\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "-1\n",
+    "expected": "negative\ncleanup\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "4\n",
+    "expected": "ok\ncleanup\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <signal.h>\nvolatile sig_atomic_t got = 0;\nvoid handler(int sig) {\n    (void)sig;\n    got = 1;\n}\nint main(void) {\n    signal(SIGINT, handler);\n    raise(SIGINT);\n    puts(got ? \"caught SIGINT\" : \"missed\");\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "caught SIGINT\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 56,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <signal.h>\nvolatile sig_atomic_t stop = 0;\nvoid on_term(int sig) {\n    (void)sig;\n    stop = 1;\n}\nint main(void) {\n    int done = 0;\n    signal(SIGTERM, on_term);\n    for (int i = 0; i < 10; i++) {\n        if (i == 3) raise(SIGTERM);\n        if (stop) break;\n        done++;\n    }\n    printf(\"%d\\n\", done);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "3\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 57,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 1000) return 1;\n    int a[n];\n    long long s = 0;\n    for (int i = 0; i < n; i++) {\n        a[i] = i * i;\n        s += a[i];\n    }\n    printf(\"%lld\\n%zu\\n\", s, sizeof a);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "4\n",
+    "expected": "14\n16\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1\n",
+    "expected": "0\n4\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "5\n",
+    "expected": "30\n20\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    int r, c;\n    if (scanf(\"%d %d\", &r, &c) != 2 || r < 1 || c < 1) return 1;\n    int m[r][c];\n    for (int i = 0; i < r; i++)\n        for (int j = 0; j < c; j++)\n            m[i][j] = i * c + j;\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++)\n            printf(j ? \" %d\" : \"%d\", m[i][j]);\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "2 3\n",
+    "expected": "0 1 2\n3 4 5\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1 1\n",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "3 2\n",
+    "expected": "0 1\n2 3\n4 5\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 59,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    int n, t, a[100];\n    if (scanf(\"%d %d\", &n, &t) != 2 || n < 0 || n > 100) return 1;\n    for (int i = 0; i < n; i++)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            if (a[i] + a[j] == t) {\n                printf(\"%d %d\\n\", i, j);\n                goto done;\n            }\n        }\n    }\n    printf(\"none\\n\");\ndone:\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "4 9\n2 7 11 15\n",
+    "expected": "0 1\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "3 10\n1 2 3\n",
+    "expected": "none\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "4 6\n3 1 4 2\n",
+    "expected": "2 3\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n;\n    int *a = NULL, *b = NULL;\n    long long sum = 0;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    if (n <= 0) {\n        puts(\"bad size\");\n        goto cleanup;\n    }\n    a = malloc(n * sizeof *a);\n    if (!a) { puts(\"out of memory\"); goto cleanup; }\n    b = malloc(n * sizeof *b);\n    if (!b) { puts(\"out of memory\"); goto cleanup; }\n    for (int i = 0; i < n; i++) {\n        a[i] = i;\n        b[i] = 2 * i;\n        sum += a[i] + b[i];\n    }\n    printf(\"%lld\\n\", sum);\ncleanup:\n    free(a);\n    free(b);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3\n",
+    "expected": "9\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0\n",
+    "expected": "bad size\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-2\n",
+    "expected": "bad size\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1\n",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 61,
+  "solution": {
+   "main.c": "#include <stdio.h>\nstruct Point { int x, y; };\nlong dist2(struct Point p, struct Point q) {\n    long dx = p.x - q.x, dy = p.y - q.y;\n    return dx * dx + dy * dy;\n}\nint main(void) {\n    int x, y;\n    if (scanf(\"%d %d\", &x, &y) != 2) return 1;\n    printf(\"%ld\\n\", dist2((struct Point){ x, y }, (struct Point){ 0, 0 }));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3 4\n",
+    "expected": "25\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-6 8\n",
+    "expected": "100\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0 0\n",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 62,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#define TYPE_NAME(x) _Generic((x), int: \"int\", double: \"double\", char: \"char\", default: \"other\")\nint main(void) {\n    char c = 'a';\n    printf(\"%s\\n%s\\n%s\\n%s\\n\", TYPE_NAME(1), TYPE_NAME(2.0), TYPE_NAME(c), TYPE_NAME(3L));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "int\ndouble\nchar\nother\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 63,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint sum_first3(int a[static 3]) { return a[0] + a[1] + a[2]; }\nint main(void) {\n    int a[5];\n    for (int i = 0; i < 5; i++)\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    printf(\"%d\\n\", sum_first3(a));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "1 2 3 4 5\n",
+    "expected": "6\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "10 -10 5 0 0\n",
+    "expected": "5\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 64,
+  "solution": {
+   "main.c": "#include <stdio.h>\nint main(void) {\n    int a[5] = { [1] = 10, [3] = 30 };\n    for (int i = 0; i < 5; i++)\n        printf(i ? \" %d\" : \"%d\", a[i]);\n    printf(\"\\n\");\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "0 10 0 30 0\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 65,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <setjmp.h>\nstatic jmp_buf env;\nvoid check(int n) {\n    if (n < 0) longjmp(env, 1);\n}\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    if (setjmp(env) == 0) {\n        check(n);\n        printf(\"ok %d\\n\", n);\n    } else {\n        printf(\"error caught: %d\\n\", n);\n    }\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "5\n",
+    "expected": "ok 5\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-2\n",
+    "expected": "error caught: -2\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 66,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <setjmp.h>\nint main(void) {\n    jmp_buf env;\n    volatile int tries = 0;\n    setjmp(env);\n    tries++;\n    printf(\"try %d\\n\", tries);\n    if (tries < 3) longjmp(env, 1);\n    puts(\"done\");\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "try 1\ntry 2\ntry 3\ndone\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 67,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include \"account.h\"\nint main(void) {\n    Account *a = account_new();\n    int x;\n    while (scanf(\"%d\", &x) == 1) account_deposit(a, x);\n    printf(\"%d\\n\", account_balance(a));\n    account_free(a);\n    return 0;\n}",
+   "account.h": "#ifndef ACCOUNT_H\n#define ACCOUNT_H\ntypedef struct Account Account;\nAccount *account_new(void);\nvoid account_deposit(Account *a, int amount);\nint account_balance(const Account *a);\nvoid account_free(Account *a);\n#endif",
+   "account.c": "#include <stdlib.h>\n#include \"account.h\"\nstruct Account { int balance; };\nAccount *account_new(void) { return calloc(1, sizeof(Account)); }\nvoid account_deposit(Account *a, int amount) { a->balance += amount; }\nint account_balance(const Account *a) { return a->balance; }\nvoid account_free(Account *a) { free(a); }"
+  },
+  "tests": [
+   {
+    "stdin": "10 20\n",
+    "expected": "30\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-5 2\n",
+    "expected": "-3\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 68,
+  "solution": {
+   "main.c": "#include <stdio.h>\nstruct Owner;\nstruct Dog { const char *name; struct Owner *owner; };\nstruct Owner { const char *name; struct Dog *pet; };\nint main(void) {\n    struct Dog d = { \"Rex\", NULL };\n    struct Owner o = { \"Sam\", &d };\n    d.owner = &o;\n    printf(\"%s belongs to %s\\n\", d.name, d.owner->name);\n    printf(\"%s owns %s\\n\", o.name, o.pet->name);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "Rex belongs to Sam\nSam owns Rex\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 69,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <complex.h>\nint main(void) {\n    double a, b, c, d;\n    if (scanf(\"%lf %lf %lf %lf\", &a, &b, &c, &d) != 4) return 1;\n    double complex z = a + b * I, w = c + d * I;\n    double complex p = z * w;\n    printf(\"%.1f %.1f\\n\", creal(p), cimag(p));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "1 2 3 4\n",
+    "expected": "-5.0 10.0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1 1 1 -1\n",
+    "expected": "2.0 0.0\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "2 0 3 0\n",
+    "expected": "6.0 0.0\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 70,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <complex.h>\nint main(void) {\n    double a, b;\n    if (scanf(\"%lf %lf\", &a, &b) != 2) return 1;\n    printf(\"%.2f\\n\", cabs(a + b * I));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "3 4\n",
+    "expected": "5.00\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0 0\n",
+    "expected": "0.00\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1 1\n",
+    "expected": "1.41\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 71,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdint.h>\n#include <inttypes.h>\nint main(void) {\n    int64_t n;\n    if (scanf(\"%\" SCNd64, &n) != 1) return 1;\n    printf(\"%\" PRId64 \"\\n\", n * 2);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "5000000000\n",
+    "expected": "10000000000\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-3\n",
+    "expected": "-6\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "0\n",
+    "expected": "0\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 72,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdint.h>\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    printf(\"%d\\n%d\\n%d\\n%d\\n\", (uint8_t)n, (int8_t)n, INT32_MIN, UINT16_MAX);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "200\n",
+    "expected": "200\n-56\n-2147483648\n65535\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "300\n",
+    "expected": "44\n44\n-2147483648\n65535\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "-1\n",
+    "expected": "255\n-1\n-2147483648\n65535\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 73,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <time.h>\nint main(void) {\n    long long v;\n    if (scanf(\"%lld\", &v) != 1) return 1;\n    time_t t = (time_t)v;\n    struct tm *g = gmtime(&t);\n    if (!g) return 1;\n    printf(\"%04d-%02d-%02d\\n\", g->tm_year + 1900, g->tm_mon + 1, g->tm_mday);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "0\n",
+    "expected": "1970-01-01\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "86400\n",
+    "expected": "1970-01-02\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1000000000\n",
+    "expected": "2001-09-09\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 74,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <time.h>\nint main(void) {\n    long long v;\n    char buf[64];\n    if (scanf(\"%lld\", &v) != 1) return 1;\n    time_t t = (time_t)v;\n    struct tm *g = gmtime(&t);\n    if (!g) return 1;\n    strftime(buf, sizeof buf, \"%Y-%m-%d %H:%M:%S\", g);\n    puts(buf);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "0\n",
+    "expected": "1970-01-01 00:00:00\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "1000000000\n",
+    "expected": "2001-09-09 01:46:40\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 75,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <threads.h>\nmtx_t lock;\nlong counter = 0;\nint worker(void *arg) {\n    (void)arg;\n    for (int i = 0; i < 1000; i++) {\n        mtx_lock(&lock);\n        counter++;\n        mtx_unlock(&lock);\n    }\n    return 0;\n}\nint main(void) {\n    thrd_t t[4];\n    mtx_init(&lock, mtx_plain);\n    for (int i = 0; i < 4; i++) thrd_create(&t[i], worker, NULL);\n    for (int i = 0; i < 4; i++) thrd_join(t[i], NULL);\n    mtx_destroy(&lock);\n    printf(\"%ld\\n\", counter);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "4000\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 76,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <threads.h>\nint work(void *arg) {\n    int id = *(int *)arg;\n    return id * 10;\n}\nint main(void) {\n    thrd_t t[3];\n    int ids[3] = { 0, 1, 2 };\n    for (int i = 0; i < 3; i++) thrd_create(&t[i], work, &ids[i]);\n    int sum = 0;\n    for (int i = 0; i < 3; i++) {\n        int r;\n        thrd_join(t[i], &r);\n        sum += r;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "30\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 77,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <threads.h>\n_Thread_local int counter = 0;\nint work(void *arg) {\n    (void)arg;\n    for (int i = 0; i < 5; i++) counter++;\n    return counter;\n}\nint main(void) {\n    thrd_t t[3];\n    for (int i = 0; i < 3; i++) thrd_create(&t[i], work, NULL);\n    int sum = 0;\n    for (int i = 0; i < 3; i++) {\n        int r;\n        thrd_join(t[i], &r);\n        sum += r;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "15\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 78,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <threads.h>\n#include <stdatomic.h>\natomic_int counter = 0;\nint worker(void *arg) {\n    (void)arg;\n    for (int i = 0; i < 1000; i++) atomic_fetch_add(&counter, 1);\n    return 0;\n}\nint main(void) {\n    thrd_t t[4];\n    for (int i = 0; i < 4; i++) thrd_create(&t[i], worker, NULL);\n    for (int i = 0; i < 4; i++) thrd_join(t[i], NULL);\n    printf(\"%d\\n\", atomic_load(&counter));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "4000\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 79,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdbool.h>\n#include <threads.h>\n#include <stdatomic.h>\nint data = 0;\natomic_bool ready = false;\nint producer(void *arg) {\n    (void)arg;\n    data = 42;\n    atomic_store_explicit(&ready, true, memory_order_release);\n    return 0;\n}\nint main(void) {\n    thrd_t t;\n    thrd_create(&t, producer, NULL);\n    while (!atomic_load_explicit(&ready, memory_order_acquire)) { }\n    thrd_join(t, NULL);\n    printf(\"%d\\n\", data);\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "42\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 80,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdalign.h>\n#include <stdint.h>\nint main(void) {\n    alignas(16) char buf[32];\n    printf(\"%zu\\n%zu\\n\", alignof(double), alignof(int));\n    printf((uintptr_t)buf % 16 == 0 ? \"aligned\\n\" : \"misaligned\\n\");\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "",
+    "expected": "8\n4\naligned\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ },
+ {
+  "id": 81,
+  "solution": {
+   "main.c": "#include <stdio.h>\n#include <stdlib.h>\nstatic inline int twice(int x) { return 2 * x; }\n_Noreturn void fail(const char *msg) {\n    puts(msg);\n    exit(1);\n}\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    if (n == 0) fail(\"zero not allowed\");\n    printf(\"%d\\n\", twice(n));\n    return 0;\n}"
+  },
+  "tests": [
+   {
+    "stdin": "0\n",
+    "expected": "zero not allowed\n",
+    "args": [],
+    "env": {}
+   },
+   {
+    "stdin": "4\n",
+    "expected": "8\n",
+    "args": [],
+    "env": {}
+   }
+  ]
+ }
+]
